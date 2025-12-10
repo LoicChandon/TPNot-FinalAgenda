@@ -1,2 +1,13 @@
 Ecrire ici votre réponse à la question UML.
 
+La première approche est une modélisation avec plusieurs classes séparées (Event, Repetition, Termination) car elle offre une meilleure séparation des responsabilités. 
+Chaque classe gère un aspect spécifique : Event pour les données de base, Repetition pour la logique de récurrence, et Termination pour les conditions de fin.
+Cela rend le code plus modulaire et facilite la maintenance à long terme, c'est + propre (même si c'est plus difficile à prendre en main au début).
+
+
+La deuxième approche, avec tout centralisé dans Event (ce qui ne correspond pas à la POO), serait plus rapide à mettre en place initialement.
+Cependant, elle pose problème dès qu'on doit ajouter des fonctionnalités : le code devient rapidement illisible et difficile à modifier. 
+
+En tant que futur ingénieur et pour prendre des bonnes habitudes, il est + intéressant de modéliser une architecture solide et évolutive plutôt qu'une solution à court terme.
+
+Loïc Chandon

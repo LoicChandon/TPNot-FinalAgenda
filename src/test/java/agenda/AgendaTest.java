@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -69,6 +70,24 @@ public class AgendaTest {
         assertEquals(4, agenda.eventsInDay(nov_1_2020).size(),
                 "Il y a 4 événements ce jour là");
         assertTrue(agenda.eventsInDay(nov_1_2020).contains(neverEnding));
+    }
+
+    @Test
+    public void testFindByTitle1() {
+        assertEquals(2, agenda.findByTitle("Fixed termination weekly").size(),"2 Titres ayant ce nom");
+    }
+
+    @Test
+    public void testFindByTitle2() {
+        assertEquals(1, agenda.findByTitle("Simple event").size(),"1 Titres ayant ce nom");
+    }
+
+
+    @Test
+    public void testIsFreeFor() {
+        assertFalse(agenda.isFreeFor(simple),"ne doit pas etre libre");
+        Event simpleEvent = new Event("Simple event", LocalDateTime.of(2019, 11, 1, 22, 30), min_120);
+        assertTrue(agenda.isFreeFor(simpleEvent),"doit etre libre");
     }
 
 }
